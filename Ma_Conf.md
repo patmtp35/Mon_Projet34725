@@ -1,5 +1,9 @@
 # ⚡ Configuration Victron ESS – Installation Patrick
 
+> **Configuration d'origine (jusqu'au 27/11/2026).** Les 2 batteries 24 V décrites ici ont été remplacées par une
+> batterie Docan DO-NOON : voir [Ma_Conf_Docan.md](Ma_Conf_Docan.md) pour la configuration actuelle.
+> Cette page reste valable pour une installation avec batteries sans BMS communicant.
+
 Documentation de la configuration stable après optimisation du système Victron.
 
 ## Architecture

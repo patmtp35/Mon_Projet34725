@@ -1,6 +1,6 @@
 # My Project Victron Rip4 VenusOS + Esp32 Ve-Direct + Ha 
 
-![VenusOS](https://img.shields.io/badge/VenusOS-3.70-green)
+![VenusOS](https://img.shields.io/badge/VenusOS-3.86-green)
 ![ESPHome](https://img.shields.io/badge/ESPHome-2026-blue)
 ![Hardware](https://img.shields.io/badge/Hardware-ESP32-orange)
 ![ESS](https://img.shields.io/badge/Victron-MultiPlusII-blue)
@@ -38,9 +38,24 @@ RAS a ce jour
 
 Ce projet est utilisé en production sur une installation Victron complète.
 
+> **Mise à jour du 27/11/2026 : batterie Docan DO-NOON.**
+> Les 2 batteries 24 V (sans BMS communicant) ont été remplacées par une batterie **Docan DO-NOON 51,2 V** dont le BMS
+> dialogue en **CAN** avec le GX et devient le seul maître. La configuration actuelle est décrite dans
+> [Ma_Conf_Docan.md](Ma_Conf_Docan.md). Les sections « batterie d'origine » ci-dessous sont **conservées** :
+> elles restent valables pour une installation avec batteries sans BMS communicant (SmartShunt relayé par l'ESP32).
+
+### Batterie actuelle (depuis le 27/11/2026)
+
+- Docan DO-NOON, LiFePO4 16S, 51,2 V, 314 Ah nominaux (329 Ah de capacité pleine annoncée par le BMS)
+- BMS Daren en CAN 500 kbit/s (adaptateur isolé sur le Raspberry Pi), protocole CAN2 `500K_Victron`
+- Moniteur de batterie et BMS de contrôle du GX : le BMS Docan
+- SmartShunt 500A conservé à titre informatif : aucune automation ne l'utilise
+- Contact sec du MP2 : Sonoff MINI-ZBD (Zigbee2MQTT) à la place du Shelly Uni
+- Détails : [Ma_Conf_Docan.md](Ma_Conf_Docan.md) et dépôt [Docan_Noon](https://github.com/patmtp35/Docan_Noon)
+
 ### Système GX
 
-- Venus OS **3.70**
+- Venus OS **3.86** (mis à jour le 02/12/2026 ; installation d'origine en 3.70)
 - Raspberry Pi 4B **4 Go**
 - Écran tactile officiel **7 pouces**
 - MQTT activé
@@ -48,7 +63,7 @@ Ce projet est utilisé en production sur une installation Victron complète.
 
 ---
 
-### Batterie
+### Batterie d'origine (remplacée le 27/11/2026)
 
 Configuration batterie :
 
@@ -71,7 +86,7 @@ Mesure batterie :
 - MultiPlus-II 48/3000/35
 - Mode ESS actif
 - Recharge uniquement sur surplus solaire
-- SmartShunt utilisé comme référence batterie
+- SmartShunt utilisé comme référence batterie (configuration d'origine ; depuis le 27/11/2026, la référence est le BMS Docan en CAN)
 
 Pilotage via :
 
@@ -193,6 +208,15 @@ Contient :
 - Paramètres ESS
 - Notes configuration
 - Automatisations Home Assistant
+
+---
+
+### Ma_Conf.md et Ma_Conf_Docan.md
+
+Réglages Victron de l'installation.
+
+- [Ma_Conf.md](Ma_Conf.md) : configuration d'origine (2 batteries 24 V, SmartShunt)
+- [Ma_Conf_Docan.md](Ma_Conf_Docan.md) : configuration actuelle (batterie Docan, BMS en CAN)
 
 ---
 

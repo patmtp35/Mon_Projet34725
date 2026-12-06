@@ -295,3 +295,56 @@ Points importants :
 - ne pas court-circuiter les sécurités Victron
 
 
+
+
+---
+
+# Depuis la migration Docan (27/11/2026)
+
+Les sections ci-dessus décrivent l'installation d'origine (2 batteries 24 V, SmartShunt, deux Shelly Uni).
+Ce qui a changé depuis le remplacement par la batterie Docan DO-NOON (voir [Ma_Conf_Docan.md](../../Ma_Conf_Docan.md)) :
+
+## Mesures batterie
+
+Les automations lisent les valeurs batterie du **GX** (le BMS Docan en CAN en est la source), plus le SmartShunt :
+
+```text
+sensor.gx_device_charge_de_la_batterie_cc   (SOC)
+sensor.gx_device_dc_battery_power
+sensor.gx_device_dc_battery_voltage
+```
+
+Le BMS apparaît sous `sensor.pylontech_battery_id_512_*` (nom hérité du protocole CAN, inchangé même si Venus OS
+affiche maintenant « YP07 16S200JC »).
+
+## Contact sec du MP2
+
+La mise en marche / arrêt du MP2 passe par `switch.remote_mp2_on_off`, un Sonoff MINI-ZBD (Zigbee2MQTT) câblé
+sur le contact sec « remote » du MP2. Il remplace le relais d'un Shelly Uni, avec le même nom d'entité.
+
+## Protection contre le déséquilibre
+
+Il n'y a plus qu'une batterie et son BMS gère l'équilibrage des cellules. La chaîne d'automations de protection
+décrite plus haut (`bms1` / `bms2`, écart de tension) a été désactivée : elle ne concerne que l'installation d'origine.
+
+## Alarmes MP2
+
+Les capteurs d'alarme du MP2 valent `no_alarm`, `warning` ou `alarm` (et non `0` / `1`). La détection se déclenche
+sur `alarm` pendant 10 s (surcharge, température, batterie faible, perte réseau). Ne pas déclencher sur `warning`.
+
+## Jours Tempo Rouge
+
+Un jour Rouge, la batterie produit. Entre 22 h et 6 h, la décharge est coupée (`switch.mp2_batterie_active` OFF)
+dès que le SOC passe sous 35 %, puis réautorisée à 6 h 00 : automation `tempo_gestion_batteries_hp_hc_rouge`.
+
+## Cycle de nuit du ballon thermodynamique
+
+À 22 h 15, hors jour Rouge et si l'eau est sous 45 °C, une automation :
+
+1. coupe le MP2 (`switch.remote_mp2_on_off`), pour que le ballon ne tire pas sur la batterie ;
+2. allume le ballon et passe `input_boolean.ballon_auto_active` à ON ;
+3. rallume le MP2 à la fin de la chauffe (détection de fin de chauffe).
+
+Si le ballon est coupé en cours de cycle (à la main, par exemple), la détection de fin de chauffe ne se déclenche pas,
+le drapeau reste à ON et le MP2 reste éteint. Une seconde automation sert de filet de sécurité : ballon éteint pendant
+2 minutes alors que le drapeau est ON → drapeau remis à OFF et MP2 rallumé (hors mode maintenance).
