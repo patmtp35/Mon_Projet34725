@@ -211,7 +211,13 @@ Contient :
 
 ---
 
-### Ma_Conf.md et Ma_Conf_Docan.md
+### Schéma à jour
+
+![Architecture Docan](Schema_Docan_Architecture_2026-12.svg)
+
+Les anciens schémas (`Schema_Electrique_V2.png`, `victron_ess_Ha_schema_complet_v3.svg`, `Fonctionement_Victron.png`) décrivent l'installation d'origine (jusqu'au 27/11/2026).
+
+## Ma_Conf.md et Ma_Conf_Docan.md
 
 Réglages Victron de l'installation.
 

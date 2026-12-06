@@ -1,5 +1,13 @@
 # Victron ESS Integration via Shelly UNI & Shelly Pro 3EM
 
+> **Mise à jour du 06/12/2026 (batterie Docan, BMS maître depuis le 27/11/2026)**
+>
+> - Le flux **Shelly UNI (surveillance batterie, DVCC, protections de température)** décrit ci-dessous correspond à l'installation d'origine (2 packs 24 V sans BMS). Il est **désactivé** chez moi : le BMS Docan donne seul les limites de charge au GX par le CAN. Les fichiers sont conservés comme option pour une installation sans BMS communiquant.
+> - Le flux **Shelly Pro 3EM (compteur réseau virtuel)** reste en service, dans une version 2 : sans mesure valide, les compteurs virtuels sont retirés du GX au lieu de republier les dernières valeurs. **Le fichier de cette version 2 n'est pas encore dans ce dépôt** : `flow_ShellyPro3em.txt` est l'ancienne version.
+> - Le contact sec du MP2 n'est plus un Shelly UNI mais un Sonoff MINI-ZBD (Zigbee2MQTT).
+> - Schéma à jour : `Schema_Docan_Architecture_2026-12.svg`.
+
+
 This project integrates Shelly devices into a Victron ESS system using Node-RED.
 
 It provides:
