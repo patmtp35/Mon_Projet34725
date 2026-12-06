@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" font-family="Arial, sans-serif" font-size="13">
+<defs>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1e8e4e"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2471a3"/></marker>
+</defs>
+<rect width="1100" height="560" fill="#fff"/>
+<text x="550" y="26" text-anchor="middle" font-size="17" font-weight="bold">Installation depuis le 27/11/2026 : batterie Docan, BMS maître (schéma de principe)</text>
+<g stroke="#333" stroke-width="1.5">
+<rect x="30" y="80" width="150" height="56" fill="#f4f6f8"/>
+<rect x="30" y="170" width="150" height="56" fill="#f4f6f8"/>
+<rect x="30" y="300" width="170" height="70" fill="#e8f6ea"/>
+<rect x="330" y="300" width="200" height="70" fill="#fdf2e0"/>
+<rect x="330" y="170" width="200" height="56" fill="#f4f6f8"/>
+<rect x="330" y="80" width="200" height="56" fill="#f4f6f8"/>
+<rect x="640" y="150" width="230" height="170" fill="#e6f2fb"/>
+<rect x="950" y="170" width="120" height="70" fill="#f4f6f8"/>
+<rect x="640" y="420" width="230" height="60" fill="#f4f6f8"/>
+<rect x="330" y="420" width="200" height="60" fill="#f4f6f8"/>
+</g>
+<g text-anchor="middle">
+<text x="105" y="104">MPPT 100/20 n°1</text><text x="105" y="122" font-size="11">VE.Direct + BLE</text>
+<text x="105" y="194">MPPT 100/20 n°2</text><text x="105" y="212" font-size="11">VE.Direct + BLE</text>
+<text x="115" y="327" font-weight="bold">Docan DO-NOON</text><text x="115" y="345" font-size="11">51,2 V 300 Ah, BMS Daren</text>
+<text x="430" y="327" font-weight="bold">MultiPlus-II 48/3000</text><text x="430" y="345" font-size="11">ESS, 2000 W, consigne -10 W</text>
+<text x="430" y="194">ESP32 « Victron Unified » v6.6</text><text x="430" y="212" font-size="11">MPPT seuls</text>
+<text x="430" y="104">Sonoff MINI-ZBD</text><text x="430" y="122" font-size="11">contact sec MP2, commandé par HA</text>
+<text x="755" y="174" font-weight="bold">GX (RPi 4B, Venus OS 3.86)</text>
+<text x="755" y="196" font-size="11">CAN2 « 500K_Victron » : BMS maître</text>
+<text x="755" y="214" font-size="11">DVCC 54,4 V / 30 A, ESS SOC min 17 %</text>
+<text x="755" y="232" font-size="11">dbus-mqtt-solar-charger (2 MPPT)</text>
+<text x="755" y="250" font-size="11">Modbus TCP, MQTT</text>
+<text x="755" y="268" font-size="11">compteur réseau virtuel (Node-RED)</text>
+<text x="1010" y="200" font-weight="bold">Home Assistant</text><text x="1010" y="218" font-size="11">Node-RED, ESPHome</text>
+<text x="755" y="446">Shelly Pro 3EM</text><text x="755" y="464" font-size="11">flux Node-RED « Virtual Shelly Pro3Em »</text>
+<text x="430" y="446">SmartShunt</text><text x="430" y="464" font-size="11">informatif, non utilisé par l'ESS</text>
+</g>
+<g fill="none" stroke-width="2.2">
+<path d="M180 108 H250 V320 H200" stroke="#c0392b" marker-end="url(#r)"/>
+<path d="M180 198 H250 V330" stroke="#c0392b"/>
+<path d="M330 335 H200" stroke="#c0392b" marker-end="url(#r)"/>
+<path d="M200 345 H330" stroke="#c0392b" marker-end="url(#r)"/>
+<path d="M115 300 V260 H600 V280 H640" stroke="#1e8e4e" marker-end="url(#g)"/>
+<path d="M530 198 H600 V200 H640" stroke="#2471a3" marker-end="url(#b)"/>
+<path d="M330 108 H290 V300 M290 300 V310" stroke="#2471a3"/>
+<path d="M640 300 H560 V330 H530" stroke="#2471a3" marker-end="url(#b)"/>
+<path d="M870 205 H950" stroke="#2471a3" marker-end="url(#b)"/>
+<path d="M755 420 V320" stroke="#2471a3" marker-end="url(#b)"/>
+</g>
+<text x="550" y="530" text-anchor="middle" font-size="11" fill="#555">Rouge : puissance DC (MPPT et MultiPlus sur le bus batterie) · Vert : CAN du BMS vers le GX · Bleu : données et commandes · Config du 06/12/2026</text>
+</svg>
