@@ -217,6 +217,10 @@ Contient :
 
 Les anciens schémas (`Schema_Electrique_V2.png`, `victron_ess_Ha_schema_complet_v3.svg`, `Fonctionement_Victron.png`) décrivent l'installation d'origine (jusqu'au 27/11/2026).
 
+## Zéro injection
+
+Géré par Home Assistant (limitation des micro-onduleurs APsystems par curseur `maxpwr`, boucle de 30 s sur la puissance réseau du GX), pas par le Victron : voir [`Zero_Injection_HA.md`](Zero_Injection_HA.md).
+
 ## Ma_Conf.md et Ma_Conf_Docan.md
 
 Réglages Victron de l'installation.

@@ -145,3 +145,7 @@ pour ne modifier aucune automation.
 ## Home Assistant
 
 Voir [MP2_VenusOs_Ha/HA_VenusOs/README.md](MP2_VenusOs_Ha/HA_VenusOs/README.md), section « Depuis la migration Docan ».
+
+## Zéro injection
+
+Géré par Home Assistant, pas par le Victron (Limit AC export OFF) : voir [Zero_Injection_HA.md](Zero_Injection_HA.md).
