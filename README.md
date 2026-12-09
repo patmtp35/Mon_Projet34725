@@ -6,7 +6,7 @@
 ![ESS](https://img.shields.io/badge/Victron-MultiPlusII-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-![Architecture](Schema_Electrique_V2.png)
+![Architecture](Schema_Electrique_V3.png)
 
 # Victron VenusOS DIY Integration (ESP32 + MQTT)
 
@@ -50,6 +50,7 @@ Ce projet est utilisé en production sur une installation Victron complète.
 - BMS Daren en CAN 500 kbit/s (adaptateur isolé sur le Raspberry Pi), protocole CAN2 `500K_Victron`
 - Moniteur de batterie et BMS de contrôle du GX : le BMS Docan
 - SmartShunt 500A conservé à titre informatif : aucune automation ne l'utilise
+- Surveillance des cellules : proxy BLE ESP32 Heltec V2 (ESPHome) près de la batterie, lu par Home Assistant (intégration BMS BLE, lecture seule). Le CAN reste la seule source pour le pilotage et la sécurité
 - Contact sec du MP2 : Sonoff MINI-ZBD (Zigbee2MQTT) à la place du Shelly Uni
 - Détails : [Ma_Conf_Docan.md](Ma_Conf_Docan.md) et dépôt [Docan_Noon](https://github.com/patmtp35/Docan_Noon)
 
@@ -187,7 +188,7 @@ Fonctions :
 
 ---
 
-### Shelly_VenusOs
+### Shelly_VenusOs_nodered
 
 Smart Meter GX-like.
 
@@ -199,7 +200,7 @@ Basé sur :
 
 ---
 
-### Victron_Mp2
+### MP2_VenusOs_Ha
 
 Configuration ESS MultiPlus-II.
 
@@ -215,7 +216,9 @@ Contient :
 
 ![Architecture Docan](Schema_Docan_Architecture_2026-12.svg)
 
-Les anciens schémas (`Schema_Electrique_V2.png`, `victron_ess_Ha_schema_complet_v3.svg`, `Fonctionement_Victron.png`) décrivent l'installation d'origine (jusqu'au 27/11/2026).
+Schéma vulgarisé de l'installation actuelle (batterie Docan, liaison CAN2, proxy BLE) : [Schema_Electrique_V3.png](Schema_Electrique_V3.png).
+
+Les anciens schémas ([`old/Schema_Electrique_V2.png`](old/Schema_Electrique_V2.png), `victron_ess_Ha_schema_complet_v3.svg`, `Fonctionement_Victron.png`) décrivent l'installation d'origine (jusqu'au 27/11/2026).
 
 ## Zéro injection
 
