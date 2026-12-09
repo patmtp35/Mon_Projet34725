@@ -137,8 +137,9 @@ Puissance AC :
 Basé sur :
 
 - Shelly Pro3EM
-- Shelly Uni
-- Node-RED
+- Node-RED (flux Shelly Pro 3EM, version 2 depuis décembre 2026)
+
+Le Shelly Uni (BMS logiciel, contact sec du MP2) a été remplacé par le BMS Docan en CAN et par un Sonoff MINI-ZBD (Zigbee2MQTT) pour le contact sec.
 
 Fonctions :
 
@@ -195,8 +196,9 @@ Smart Meter GX-like.
 Basé sur :
 
 - Shelly Pro3EM
-- Shelly Uni
 - Node-RED
+
+Le flux Shelly Uni est conservé dans le dossier pour une installation sans BMS communicant ; il n'est plus utilisé ici. Détails dans le [readme du dossier](Shelly_VenusOs_nodered/readme.md).
 
 ---
 
@@ -255,6 +257,6 @@ https://github.com/mr-manuel/venus-os_dbus-mqtt-solar-charger
 
 Victron Unified ESP32 :
 
-v6.5
+v6.6
 
-Compatible VenusOS 3.71 Beta
+Testé sur VenusOS 3.86
