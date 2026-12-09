@@ -218,7 +218,7 @@ Contient :
 
 ![Architecture Docan](Schema_Docan_Architecture_2026-12.svg)
 
-Schéma vulgarisé de l'installation actuelle (batterie Docan, liaison CAN2, proxy BLE) : [Schema_Electrique_V3.png](Schema_Electrique_V3.png).
+Schéma vulgarisé de l'installation actuelle (batterie Docan, liaison CAN2, proxy BLE, contact sec Sonoff du MP2) : [Schema_Electrique_V3.png](Schema_Electrique_V3.png).
 
 Les anciens schémas ([`old/Schema_Electrique_V2.png`](old/Schema_Electrique_V2.png), `victron_ess_Ha_schema_complet_v3.svg`, `Fonctionement_Victron.png`) décrivent l'installation d'origine (jusqu'au 27/11/2026).
 
