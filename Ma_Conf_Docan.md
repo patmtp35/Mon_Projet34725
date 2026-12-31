@@ -63,6 +63,9 @@ Limit managed battery charge voltage : ON, 54.4 V   (ne jamais désactiver)
 Maximum charge current : 30 A
 ```
 
+Le courant de charge maximal **ESS** est en plus abaissé à 10 A ou 1 A par Home Assistant quand le GX est en sustain : voir
+« Sustain et courant de charge » dans [HA_VenusOs](MP2_VenusOs_Ha/HA_VenusOs/README.md).
+
 Relevé en Modbus le 01/12/2026. Les états SVS / STS / SCS ont été relevés le 27/11/2026 avec l'ancien protocole
 et **ne sont pas revérifiés** depuis le changement de protocole ni depuis Venus OS 3.86.
 

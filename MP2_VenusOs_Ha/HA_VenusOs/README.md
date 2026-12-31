@@ -334,8 +334,32 @@ sur `alarm` pendant 10 s (surcharge, température, batterie faible, perte résea
 
 ## Jours Tempo Rouge
 
-Un jour Rouge, la batterie produit. Entre 22 h et 6 h, la décharge est coupée (`switch.mp2_batterie_active` OFF)
-dès que le SOC passe sous 35 %, puis réautorisée à 6 h 00 : automation `tempo_gestion_batteries_hp_hc_rouge`.
+- **La veille :** dès que RTE annonce un lendemain Rouge, si le jour en cours n'est pas Rouge et si le SOC est sous 80 %,
+  la décharge est coupée (`switch.mp2_batterie_active` OFF) pour garder l'énergie : automation `tempo_anticipation_jour_rouge`.
+- **Jour Rouge :** la batterie produit.
+- **La nuit (22 h à 6 h) :** la décharge n'est coupée que si le lendemain est **encore Rouge (ou inconnu)** et si le SOC est
+  sous le seuil de nuit. Elle reste coupée jusqu'à 6 h 00 : automation `tempo_gestion_batteries_hp_hc_rouge`.
+  Si le lendemain est Bleu ou Blanc, la batterie continue de décharger jusqu'au SOC minimum ESS (17 %).
+  Cette condition sur le lendemain date du 31/12/2026 et **n'a pas encore été observée en réel**.
+- **Seuil de nuit :** figé à 22 h à 30 % si Solcast prévoit au moins 5 kWh le lendemain et 3 kWh le surlendemain, sinon 35 %.
+- **Filet de 6 h 15 :** si le jour est Rouge mais que le mode Rouge ou la décharge est resté coupé, les deux sont réactivés :
+  automation `tempo_filet_6h15_jour_rouge`.
+
+## Sustain et courant de charge
+
+L'automation « MP2 Gestion Sustain / Maintain » réagit quand le GX passe en `sustain`, `sustain_alt` ou `maintain`.
+Elle agit sur le courant de charge maximal ESS (`number.gx_device_courant_de_charge_maximal_ess`) :
+
+| Situation | Action |
+|---|---|
+| Nuit d'hiver (22 h à 6 h, octobre à avril), jour Bleu ou Blanc, ou Rouge suivi d'un Rouge | charge à 10 A |
+| Jour Bleu, hors de cette fenêtre | charge à 1 A |
+| Jour Rouge (hors de cette fenêtre), ou Blanc de 7 h à 22 h | ESS en pause ; MP2 arrêté si la pause dure plus de 10 minutes |
+| Sustain depuis plus de 20 minutes, hors fenêtre de nuit | redémarrage du MP2 (sauf jour Bleu avec SOC à 45 % ou moins) |
+| Sortie de sustain | retour à 30 A |
+
+Le retour à 30 A après les limites à 1 A ou 10 A a été corrigé le 25/12/2026 (limite sous 29,5 A et sustain terminé depuis
+plus de 5 minutes) et **n'a pas encore été observé en réel**.
 
 ## Cycle de nuit du ballon thermodynamique
 

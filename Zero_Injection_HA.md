@@ -22,6 +22,10 @@ Mesure : `sensor.gx_device_grid_power_l1` (puissance réseau lue par le GX, rafr
 | réseau > 0 (soutirage) | hausse de 15 W (38 W pour les 880 VA) |
 | entre les deux (zone morte) | aucune écriture |
 
+Depuis le 14/12/2026, un curseur n'est écrit que si sa valeur change : en butée (500 W ou 20 W), l'ECU ne reçoit plus
+d'écriture inutile. Les automations sont dans le dépôt
+[homeassistant](https://github.com/patmtp35/homeassistant/tree/main/zero-export-ds3). L'effet sur la régulation reste à voir en saison.
+
 - Plancher 20 W, plafond 500 W par onduleur.
 - **Tampon** (zone morte côté injection) : 120 W quand le système est en absorption, sinon la valeur du helper `input_number.zero_export_tampon_reseau_w` (70 W).
 - Pas de baisse plus grand que le pas de hausse : on privilégie la réactivité pour éviter d'injecter.
